@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Claire 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  font-family: 'Georgia', serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: #fff;
+  width: 90%;
+  max-width: 360px;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+img {
+  width: 120px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.heart {
+  font-size: 30px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+#question {
+  display: none;
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  margin: 8px;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: #ccc;
+  position: relative;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <img src="photo.jpg" alt="Us">
+
+  <h1>Hi babe,</h1>
+
+  <p>
+    I wanna make everyday special for u 💕   
+    and I wanted to ask you in a way  
+    that’s a little different
+  </p>
+
+  <p><b>Tap the hearts 💖</b></p>
+
+  <div id="game">
+    <span class="heart" onclick="collect()">💖</span>
+    <span class="heart" onclick="collect()">💖</span>
+    <span class="heart" onclick="collect()">💖</span>
+  </div>
+
+  <div id="question">
+    <p><b>Will you be my Valentine?</b></p>
+    <button id="yes" onclick="yes()">Yes 💘</button>
+    <button id="no" onmouseover="moveNo()">No 😅</button>
+  </div>
+</div>
+
+<script>
+let count = 0;
+
+function collect() {
+  count++;
+  if (count >= 3) {
+    document.getElementById("question").style.display = "block";
+  }
+}
+
+function yes() {
+  document.body.innerHTML = `
+  <div style="
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    font-family:Georgia;
+    text-align:center;
+  ">
+    <h1>YAY!!! 💖<br>
+    Happy Valentine’s babe!! 🌹<br>
+    See you on Feb 14 😘</h1>
+  </div>
+  `;
+}
+
+function moveNo() {
+  const btn = document.getElementById("no");
+  btn.style.left = Math.random() * 150 + "px";
+}
+</script>
+
+</body>
+</html>
